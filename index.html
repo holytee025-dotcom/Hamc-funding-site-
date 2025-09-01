@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAMC WORLDWIDE — Support James</title>
+  <style>
+    body, html { margin:0; padding:0; font-family:sans-serif; background: linear-gradient(to bottom, #f9fafb, #e5e7eb); }
+    h1, h2, h3 { margin:0; }
+    button { cursor:pointer; border:none; }
+    .container { max-width:900px; margin:0 auto; padding:20px; }
+    .card { background:white; border-radius:1rem; padding:20px; margin:20px 0; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition: all 0.3s ease; }
+    .card:hover { transform: translateY(-5px) scale(1.02); box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+    header { text-align:center; margin-bottom:20px; }
+    header h1 { color:red; font-size:2.5rem; }
+    .wallet { text-align:center; margin-bottom:20px; }
+    .wallet button { display:inline-flex; align-items:center; gap:5px; background:#2563eb; color:white; padding:8px 12px; border-radius:0.5rem; transition: all 0.3s; }
+    .wallet button:hover { transform:scale(1.05); }
+    .hand { display:inline-block; animation: bounce 1.2s infinite; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    #toast { position:fixed; bottom:20px; right:20px; background:black; color:white; padding:10px 15px; border-radius:0.5rem; display:none; align-items:center; gap:5px; }
+    .qr { margin:10px 0; }
+    .email-box { background:#f3f4f6; padding:10px; border-radius:0.5rem; display:inline-block; word-break:break-all; }
+    footer { text-align:center; font-size:0.8rem; color:#6b7280; margin:20px 0; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>HAMC WORLDWIDE 🌍</h1>
+</header>
+<div class="container">
+  <div class="card">
+    <h2 style="text-align:center;">Support James’s Medical Bills</h2>
+    <p style="text-align:center;">James is currently facing urgent medical challenges and needs our support to cover his hospital bills. Every contribution, big or small, makes a difference. By donating, you’re helping provide James with the treatment and care he needs.</p>
+    <p style="text-align:center;">Your generosity can bring hope and relief. Please consider making a donation today.</p>
+  </div>
+  <div class="card">
+    <h2 style="text-align:center;">Donate with Crypto</h2>
+    <div class="wallet">
+      <h3>Bitcoin (BTC)</h3>
+      <div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=128x128&data=bc1q036k7urq5pvjq29pep96ds4gftgmwycymnzs48" alt="BTC QR"/></div>
+      <div class="email-box">bc1q036k7urq5pvjq29pep96ds4gftgmwycymnzs48</div><br>
+      <button onclick="copyText('bc1q036k7urq5pvjq29pep96ds4gftgmwycymnzs48')"><span class="hand">🤚</span> Copy Address</button>
+      <p style="font-size:0.8rem; color:#6b7280;">Send only BTC on Bitcoin network</p>
+    </div>
+    <div class="wallet">
+      <h3>Ethereum (ETH)</h3>
+      <div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=128x128&data=0xb8DDf6611c7A8a5D726B68F2A5F110BD2B839dAd" alt="ETH QR"/></div>
+      <div class="email-box">0xb8DDf6611c7A8a5D726B68F2A5F110BD2B839dAd</div><br>
+      <button onclick="copyText('0xb8DDf6611c7A8a5D726B68F2A5F110BD2B839dAd')"><span class="hand">🤚</span> Copy Address</button>
+      <p style="font-size:0.8rem; color:#6b7280;">Send only ETH on Ethereum mainnet</p>
+    </div>
+    <div class="wallet">
+      <h3>Tether (USDT - TRC20)</h3>
+      <div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=128x128&data=TWuspo2EFsdb551sVaXJjM7yZ3fGiP2UZ5" alt="USDT QR"/></div>
+      <div class="email-box">TWuspo2EFsdb551sVaXJjM7yZ3fGiP2UZ5</div><br>
+      <button onclick="copyText('TWuspo2EFsdb551sVaXJjM7yZ3fGiP2UZ5')"><span class="hand">🤚</span> Copy Address</button>
+      <p style="font-size:0.8rem; color:#6b7280;">Send only USDT on Tron (TRC20) network</p>
+    </div>
+    <p style="text-align:center; font-size:0.8rem; color:#6b7280;">⚠️ After making your payment, please go to the Contact section to confirm your transaction.</p>
+  </div>
+  <div class="card" style="text-align:center;">
+    <h2>Contact After Payment</h2>
+    <p>After making your donation, please contact us at the email below with your transaction details so we can confirm your support.</p>
+    <div class="email-box">hellsangelbrotherhoodclub8@gmail.com</div><br>
+    <button onclick="copyText('hellsangelbrotherhoodclub8@gmail.com')"><span class="hand">🤚</span> Copy Email</button><br>
+    <a href="mailto:hellsangelbrotherhoodclub8@gmail.com" style="display:inline-block;margin-top:5px;padding:8px 12px;background:#10b981;color:white;border-radius:0.5rem;text-decoration:none;">Send Email</a>
+  </div>
+</div>
+<footer>
+  © 2025 HAMC WORLDWIDE — All donations go directly toward James’s medical care. Thank you for your kindness and support.
+</footer>
+<div id="toast"></div>
+<script>
+function copyText(text){
+  navigator.clipboard.writeText(text).then(()=>{
+    const toast=document.getElementById('toast');
+    toast.innerText='Copied: '+text;
+    toast.style.display='flex';
+    setTimeout(()=>{toast.style.display='none'},3000);
+  });
+}
+</script>
+</body>
+</html>
